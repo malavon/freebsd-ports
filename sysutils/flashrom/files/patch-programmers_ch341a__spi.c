@@ -1,15 +1,15 @@
---- ch341a_spi.c.orig	2024-10-24 15:36:39 UTC
-+++ ch341a_spi.c
-@@ -70,7 +70,7 @@
+--- programmers/ch341a_spi.c.orig	2026-12-14 21:42:16 UTC
++++ programmers/ch341a_spi.c
+@@ -66,7 +66,7 @@
  
  
  /* Number of parallel IN transfers. 32 seems to produce the most stable throughput on Windows. */
 -#define USB_IN_TRANSFERS 32
 +#define USB_IN_TRANSFERS 1
  
- /* We need to use many queued IN transfers for any resemblance of performance (especially on Windows)
-  * because USB spec says that transfers end on non-full packets and the device sends the 31 reply
-@@ -436,7 +436,7 @@ static int ch341a_spi_init(const struct programmer_cfg
+ struct ch341a_spi_data {
+ 	struct libusb_device_handle *handle;
+@@ -420,7 +420,7 @@ static int ch341a_spi_init(const struct programmer_cfg
  
  	/* Enable information, warning, and error messages (only). */
  #if LIBUSB_API_VERSION < 0x01000106
